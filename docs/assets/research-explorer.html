@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html{color-scheme:light}body{margin:0;padding:0;background:transparent;font-size:16px}.cursor-interaction{cursor:pointer}</style></head><body><div id="pg-worked-explorer">
+  <style>
+    #pg-worked-explorer{--pg-bg:light-dark(#f5f8f9,#101719);--pg-surface:light-dark(#ffffff,#172126);--pg-ink:light-dark(#192d34,#edf1e8);--pg-secondary:light-dark(#516770,#b4c5c4);--pg-line:light-dark(#ccd9de,#384c50);--pg-grid:light-dark(#dbe6e9,#283b3e);--pg-highlight:light-dark(#127287,#82d5c4);--pg-select:light-dark(#e5f4f6,#203e3d);--pg-warn:light-dark(#7c5425,#e5b86c);font:400 .875rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--pg-ink);width:100%;overflow-wrap:break-word}
+    #pg-worked-explorer *{box-sizing:border-box}
+    #pg-worked-explorer .pg-shell{background:var(--pg-surface);border:1px solid var(--pg-line);border-radius:12px;overflow:hidden}
+    #pg-worked-explorer .pg-top{padding:17px 19px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--pg-line)}
+    #pg-worked-explorer .pg-title{font-weight:600;letter-spacing:-.02em;font-size:1rem;margin:0}
+    #pg-worked-explorer .pg-subtitle{color:var(--pg-secondary);font-size:.75rem;margin:3px 0 0}
+    #pg-worked-explorer .pg-count{font-size:.75rem;color:var(--pg-secondary);padding-right:78px}
+    #pg-worked-explorer .pg-stage{position:relative;background-color:var(--pg-bg);background-image:radial-gradient(var(--pg-grid) .8px,transparent .8px);background-size:16px 16px;min-height:420px}
+    #pg-worked-explorer .pg-paths{position:absolute;inset:0;pointer-events:none;display:block;width:100%;height:100%;overflow:visible}
+    #pg-worked-explorer .pg-edge{fill:none;stroke:var(--pg-line);stroke-width:1.65}
+    #pg-worked-explorer .pg-edge.is-related{stroke:var(--pg-highlight);stroke-width:2}
+    #pg-worked-explorer .pg-edge.context{stroke-dasharray:3 5;stroke:var(--pg-secondary);opacity:.55}
+    #pg-worked-explorer .pg-arrow{fill:var(--pg-line)}
+    #pg-worked-explorer .pg-arrow-active{fill:var(--pg-highlight)}
+    #pg-worked-explorer .pg-node{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:6px;padding:12px;background:var(--pg-surface);color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:8px;font:inherit;box-shadow:0 2px 3px light-dark(#192d3406,#00000020)}
+    #pg-worked-explorer .pg-node:hover{border-color:var(--pg-highlight)}
+    #pg-worked-explorer .pg-node[aria-pressed="true"]{background:var(--pg-select);border:2px solid var(--pg-highlight);padding:11px}
+    #pg-worked-explorer .pg-node .pg-kind{font-size:.6875rem;letter-spacing:.035em;font-weight:600;color:var(--pg-secondary)}
+    #pg-worked-explorer .pg-node .pg-name{font-weight:600;line-height:1.3;font-size:.875rem}
+    #pg-worked-explorer .pg-node .pg-note{font-size:.75rem;line-height:1.35;color:var(--pg-secondary)}
+    #pg-worked-explorer .pg-node[data-node="target"]{border-style:dashed;background:var(--pg-bg)}
+    #pg-worked-explorer .pg-legend{display:flex;gap:9px 22px;flex-wrap:wrap;align-items:center;padding:11px 18px;border-bottom:1px solid var(--pg-line);background:var(--pg-bg);color:var(--pg-secondary);font-size:.75rem}
+    #pg-worked-explorer .pg-key{display:inline-flex;gap:7px;align-items:center}
+    #pg-worked-explorer .pg-line-sample{width:24px;border-top:2px solid var(--pg-highlight)}
+    #pg-worked-explorer .pg-line-sample.context{border-top:2px dotted var(--pg-secondary)}
+    #pg-worked-explorer .pg-inspector{padding:20px}
+    #pg-worked-explorer .pg-inspector-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+    #pg-worked-explorer .pg-inspector-kind{font-size:.6875rem;font-weight:600;letter-spacing:.07em;color:var(--pg-secondary);margin-bottom:4px}
+    #pg-worked-explorer .pg-inspector-title{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.35}
+    #pg-worked-explorer .pg-status{font-size:.75rem;color:var(--pg-warn);white-space:nowrap;padding-top:3px}
+    #pg-worked-explorer .pg-output{margin:0 0 12px;line-height:1.65}
+    #pg-worked-explorer .pg-implication{margin:0 0 16px;color:var(--pg-secondary);line-height:1.65}
+    #pg-worked-explorer .pg-relations{display:flex;gap:10px 23px;flex-wrap:wrap;margin-bottom:16px}
+    #pg-worked-explorer .pg-relation-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:.75rem}
+    #pg-worked-explorer .pg-relation-label{color:var(--pg-secondary)}
+    #pg-worked-explorer .pg-link-button{background:transparent;border:0;padding:6px 0;color:var(--pg-highlight);font:inherit;text-decoration:underline;text-underline-offset:3px}
+    #pg-worked-explorer .pg-source{border-top:1px solid var(--pg-line);padding-top:12px;font-size:.75rem;color:var(--pg-secondary)}
+    #pg-worked-explorer .pg-source summary{width:fit-content;min-height:32px;padding:4px 0}
+    #pg-worked-explorer .pg-source p{margin:6px 0}
+    #pg-worked-explorer .pg-source a{color:var(--pg-highlight);text-underline-offset:3px}
+    #pg-worked-explorer .pg-source code{display:block;overflow-wrap:anywhere;font-size:.6875rem;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:none;padding:0;color:var(--pg-secondary)}
+    #pg-worked-explorer .pg-instructions{margin-left:auto}
+    @media(max-width:520px){#pg-worked-explorer .pg-top{padding:14px}#pg-worked-explorer .pg-count{display:none}#pg-worked-explorer .pg-inspector{padding:17px 14px}#pg-worked-explorer .pg-inspector-top{flex-direction:column;gap:5px}#pg-worked-explorer .pg-node{padding:10px}#pg-worked-explorer .pg-node[aria-pressed="true"]{padding:9px}#pg-worked-explorer .pg-instructions{margin-left:0;width:100%}#pg-worked-explorer .pg-legend{padding:11px 14px}}
+    @media(pointer:coarse){#pg-worked-explorer .pg-link-button,#pg-worked-explorer .pg-source summary{min-height:44px}}
+  </style>
+  <section class="pg-shell" aria-label="Square colouring research explorer">
+
+    <div class="pg-stage" role="group" aria-label="Select a research node to inspect its finding and handoff">
+      <svg class="pg-paths" aria-hidden="true"></svg>
+      <button type="button" class="pg-node cursor-interaction" data-node="target" aria-pressed="false"><span class="pg-kind">PROBLEM CONTEXT</span><span class="pg-name">Eleven colours</span><span class="pg-note">Universal target remains open</span></button>
+      <button type="button" class="pg-node cursor-interaction" data-node="critic" aria-pressed="false"><span class="pg-kind">CRITIC</span><span class="pg-name">Fix the count</span><span class="pg-note">Correct count of 6</span></button>
+      <button type="button" class="pg-node cursor-interaction" data-node="counterexample" aria-pressed="true"><span class="pg-kind">COUNTEREXAMPLE</span><span class="pg-name">Extension fails</span><span class="pg-note">8 vertices / 7 available colours</span></button>
+      <button type="button" class="pg-node cursor-interaction" data-node="verification" aria-pressed="false"><span class="pg-kind">VERIFICATION</span><span class="pg-name">Replay and recolour</span><span class="pg-note">The exterior must change</span></button>
+      <button type="button" class="pg-node cursor-interaction" data-node="repair" aria-pressed="false"><span class="pg-kind">REPAIR</span><span class="pg-name">Broaden the strategy</span><span class="pg-note">A conditional criterion</span></button>
+      <button type="button" class="pg-node cursor-interaction" data-node="review" aria-pressed="false"><span class="pg-kind">REPAIR REVIEW</span><span class="pg-name">Check the conditions</span><span class="pg-note">A remaining gap</span></button>
+    </div>
+    <div class="pg-legend"><span class="pg-key"><i class="pg-line-sample" aria-hidden="true"></i>Recorded handoff</span><span class="pg-key"><i class="pg-line-sample context" aria-hidden="true"></i>Common problem</span></div>
+    <section class="pg-inspector" aria-labelledby="pg-node-title" aria-live="polite" aria-atomic="true"></section>
+  </section>
+  <script>
+  (()=>{
+    const root=document.getElementById('pg-worked-explorer');
+    const worklog='https://github.com/LeProof/proofGraph/blob/8a5d44eb6d29cf789d3a5020540b5b5640539dc8/docs/blog/proofgraph-worklog.md';
+    const sourceIndex='https://github.com/LeProof/proofGraph/blob/8a5d44eb6d29cf789d3a5020540b5b5640539dc8/docs/blog/EDITOR_NOTES.md#source-record';
+    const data={
+      target:{kind:'Problem context',title:'An eleven-colour bound',status:'Universal target open',output:'The target is an eleven-colour bound for the square of every finite simple planar graph of maximum degree at most four. A natural approach removes a local configuration, colours the smaller graph, and extends the colouring when the configuration returns.',implication:'',related:['critic','counterexample'],source:'https://github.com/LeProof/proofGraph/blob/main/benchmarks/wegner_delta4_2026_10_04/RESEARCH_TASK.md',sourceLabel:'Problem brief'},
+      critic:{kind:'Critic',title:'An unreached vertex contributes zero',status:'Finite correction',output:'On the twelve-vertex cuboctahedron, the neighbour-degree sum is 16 and there are 10 square neighbours, so the overlap correction must be 6. The draft formula gave 5 because an unreached vertex contributed −1. Replacing t_z − 1 by max(t_z − 1, 0) gives the correct value.',implication:'',related:[],source:worklog+'#a-twelve-vertex-graph-catches-a-counting-error',sourceLabel:'Counting example',packet:'sha256:b1edb71ba8a4307647b095c5a9529ecb95e84d112c40dcde48d903b149e7c5b9',checker:'https://github.com/LeProof/proofGraph/blob/8a5d44eb6d29cf789d3a5020540b5b5640539dc8/docs/blog/examples/cuboctahedron.py'},
+      counterexample:{kind:'Counterexample',title:'The fixed exterior blocks extension',status:'Strategy obstructed',output:'A 95-vertex plane graph had an eight-vertex core that could not be restored with its exterior colouring fixed. Conflicts and disjoint available-colour lists forced eight distinct colours, but the lists supplied only seven.',implication:'The full graph admits a square coloring with nine colors.',related:[],source:worklog+'#an-obstruction-to-a-strategy-is-not-a-counterexample-to-the-theorem',sourceLabel:'Boundary repair example',packet:'sha256:9ee6be821e2253b0ee8c01060e45fa2a02b089c83c33ad99b7c64b8dddddeab4'},
+      verification:{kind:'Verification',title:'Recolouring outside the core repairs the instance',status:'Instance repaired',output:'Changing a vertex outside the core freed a color for a vertex inside it.',implication:'The exterior vertex changed from 7 to 8. A core vertex could then switch from 4 to 7, leaving 4 for the center.',related:[],source:worklog+'#an-obstruction-to-a-strategy-is-not-a-counterexample-to-the-theorem',sourceLabel:'Boundary repair example',packet:'sha256:3b20a2c503f58b16654f7f4d3e4403c94d9f780db83cf5fb34ff9a75be4ffbb1',report:'sha256:dad92a2cb16b3ee04654d8192c449b1c8c061e9259259740348f99b2e243e03a'},
+      repair:{kind:'Repair',title:'Turn the successful move into a criterion',status:'Conditional result',output:'The next researcher gave a condition under which we can recolor a connected component along with the core.',implication:'',related:[],source:worklog+'#an-obstruction-to-a-strategy-is-not-a-counterexample-to-the-theorem',sourceLabel:'Boundary repair example',packet:'sha256:63ef885a40a615fa5d7811f91747246182b90fc41b63803c1cb946c41ca3eaff'},
+      review:{kind:'Repair review',title:'The existence condition remains open',status:'Coverage open',output:'The reviewer found a gap. We still need to show that a suitable component always exists.',implication:'',related:[],source:worklog+'#an-obstruction-to-a-strategy-is-not-a-counterexample-to-the-theorem',sourceLabel:'Boundary repair example',packet:'sha256:566514032c84c5c26367848e998bb60233079dde702156d552fb5cc056d48418'}
+    };
+    const edges=[{from:'target',to:'critic',kind:'context'},{from:'target',to:'counterexample',kind:'context'},{from:'counterexample',to:'verification',kind:'handoff'},{from:'verification',to:'repair',kind:'handoff'},{from:'repair',to:'review',kind:'handoff'}];
+    let selected='counterexample';let positions={};
+    const stage=root.querySelector('.pg-stage'),svg=root.querySelector('.pg-paths'),inspector=root.querySelector('.pg-inspector');
+    const buttons=[...root.querySelectorAll('[data-node]')];
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function ancestors(id){const ids=new Set([id]);let changed=true;while(changed){changed=false;for(const e of edges){if(e.kind==='handoff'&&ids.has(e.to)&&!ids.has(e.from)){ids.add(e.from);changed=true;}}}return ids;}
+    function draw(){
+      const w=Math.floor(stage.getBoundingClientRect().width);if(w<1)return;
+      const p=14,g=18,narrow=w<640,cw=narrow?(w-2*p-g)/2:(w-2*p-2*g)/3;
+      let height;
+      if(narrow){positions={target:{x:p,y:12,w:w-2*p,h:100},critic:{x:p,y:143,w:cw,h:132},counterexample:{x:p+cw+g,y:143,w:cw,h:132},verification:{x:p+cw+g,y:322,w:cw,h:132},repair:{x:p,y:501,w:cw,h:132},review:{x:p+cw+g,y:501,w:cw,h:132}};height=649;}
+      else{positions={target:{x:p,y:153,w:cw,h:108},critic:{x:p+cw+g,y:12,w:cw,h:108},counterexample:{x:p+cw+g,y:153,w:cw,h:108},verification:{x:p+2*(cw+g),y:153,w:cw,h:108},repair:{x:p+cw+g,y:305,w:cw,h:108},review:{x:p+2*(cw+g),y:305,w:cw,h:108}};height=429;}
+      stage.style.height=height+'px';svg.setAttribute('viewBox',`0 0 ${w} ${height}`);
+      for(const b of buttons){const q=positions[b.dataset.node];Object.assign(b.style,{left:q.x+'px',top:q.y+'px',width:q.w+'px',height:q.h+'px'});}
+      const lineage=ancestors(selected);
+      const paths=edges.map(e=>{
+        const a=positions[e.from],b=positions[e.to];let d;
+        if(e.kind==='context'){
+          if(narrow)d=`M${a.x+a.w/2},${a.y+a.h+1} V127 H${b.x+b.w/2} V${b.y-5}`;
+          else if(e.to==='critic')d=`M${a.x+a.w+1},${a.y+a.h/2} H${a.x+a.w+g/2} V${b.y+b.h/2} H${b.x-5}`;
+          else d=`M${a.x+a.w+1},${a.y+a.h/2} H${b.x-5}`;
+        }else if(e.from==='verification'){
+          d=`M${a.x+a.w/2},${a.y+a.h+1} V${(a.y+a.h+b.y)/2} H${b.x+b.w/2} V${b.y-5}`;
+        }else if(narrow&&e.from==='counterexample')d=`M${a.x+a.w/2},${a.y+a.h+1} V${b.y-5}`;
+        else d=`M${a.x+a.w+1},${a.y+a.h/2} H${b.x-5}`;
+        const active=e.kind==='handoff'&&lineage.has(e.from)&&lineage.has(e.to);
+        return `<path data-from="${e.from}" data-to="${e.to}" data-relation="${e.kind}" d="${d}" class="pg-edge ${e.kind==='context'?'context':''} ${active?'is-related':''}"${e.kind==='handoff'?` marker-end="url(#pg-arrow-${active?'active':'normal'})"`:''}/>`;
+      }).join('');
+      svg.innerHTML='<defs><marker id="pg-arrow-normal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="pg-arrow" d="M0 0L8 4L0 8Z"/></marker><marker id="pg-arrow-active" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="pg-arrow-active" d="M0 0L8 4L0 8Z"/></marker></defs>'+paths;
+    }
+    function relationGroup(label,ids){if(!ids.length)return '';return '<div class="pg-relation-group"><span class="pg-relation-label">'+esc(label)+'</span>'+ids.map(id=>'<button type="button" class="pg-link-button cursor-interaction" data-inspect="'+id+'">'+esc(data[id].kind)+'</button>').join('')+'</div>';}
+    function renderDetails(){const n=data[selected];const from=edges.filter(e=>e.to===selected&&e.kind==='handoff').map(e=>e.from),to=edges.filter(e=>e.from===selected&&e.kind==='handoff').map(e=>e.to);
+      inspector.innerHTML='<div class="pg-inspector-top"><div><div class="pg-inspector-kind">'+esc(n.kind.toUpperCase())+'</div><h3 class="pg-inspector-title" id="pg-node-title">'+esc(n.title)+'</h3></div><span class="pg-status">'+esc(n.status)+'</span></div><p class="pg-output">'+esc(n.output)+'</p>'+(n.implication?'<p class="pg-implication">'+esc(n.implication)+'</p>':'')+'<div class="pg-relations">'+relationGroup('Builds on',from)+relationGroup('Follow the handoff',to)+relationGroup('Explore',n.related)+'</div><details class="pg-source"><summary class="cursor-interaction">Source record</summary><p><a href="'+n.source+'" target="_blank" rel="noopener">'+esc(n.sourceLabel)+'</a>'+(n.packet?'<br><a href="'+sourceIndex+'" target="_blank" rel="noopener">Recorded packet index</a>':'')+(n.checker?'<br><a href="'+n.checker+'" target="_blank" rel="noopener">Finite checker</a>':'')+'</p>'+(n.packet?'<p>Research packet<code>'+n.packet+'</code></p>':'')+(n.report?'<p>Verifier report<code>'+n.report+'</code></p>':'')+'</details>';
+      inspector.querySelectorAll('[data-inspect]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.inspect);buttons.find(x=>x.dataset.node===selected).focus({preventScroll:true});}));
+    }
+    function select(id){if(!Object.hasOwn(data,id))return;selected=id;root.dataset.selected=id;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.node===id));renderDetails();draw();}
+    buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.node)));
+    new ResizeObserver(draw).observe(stage);select(selected);
+  })();
+  </script>
+</div>
+<script>const report=()=>parent.postMessage({type:"proofgraph-figure-height",height:Math.ceil(document.body.getBoundingClientRect().height)},"*");new ResizeObserver(report).observe(document.body);window.addEventListener("load",report);report();</script></body></html>

@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--font-size-base:14px;--foreground:#182832;--muted-foreground:#526875;--background:#ffffff;--border:#c9d8df;--muted:#e3ebef;--viz-series-1:#1b7995;--viz-series-2:#ac6834;}html,body{margin:0;padding:0;background:#fff;}body{overflow:hidden;}svg{display:block;width:100%;height:auto;}</style></head><body><div id="pg-release-network" style="width:100%;overflow:visible">
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="349" viewBox="0 48 736 349" role="img" aria-labelledby="title desc" class="pg-release"><title id="title">One research graph across worker hosts</title><desc id="desc">Schematic distributed deployment. One active coordinator manages graph expansion and leases. PostgreSQL retains graph state, objects, and coordinator terms. Independently enrolled workers with example Linux or macOS profiles exchange tasks and results using HTTPS and mutual TLS.</desc><style>
+  .pg-release{font-family:Arial,Helvetica,sans-serif;font-size:var(--font-size-base);font-weight:400;color:var(--foreground)}
+  .pg-release text{fill:var(--foreground)}
+  .pg-release .small{font-size:calc(var(--font-size-base)*.857142857)}
+  .pg-release .medium{font-weight:500}
+  .pg-release .muted{fill:var(--muted-foreground)}
+  .pg-release .edge{fill:none;stroke:var(--muted-foreground);stroke-width:1.35;stroke-opacity:.72}
+  .pg-release .rule{stroke:var(--border);stroke-width:1}
+  .pg-release .node{fill:var(--background);stroke:var(--border);stroke-width:1}
+  .pg-release .active{fill:color-mix(in srgb,var(--viz-series-1) 9%,var(--background))}
+  .pg-release .critique{fill:color-mix(in srgb,var(--viz-series-2) 9%,var(--background))}
+  .pg-release .handoff{fill:var(--muted)}
+  .pg-release .accumulate{fill:var(--viz-series-1);fill-opacity:.75}
+  .pg-release .synthesize{fill:var(--viz-series-2);fill-opacity:.75}
+  .pg-release .export{fill:var(--foreground);fill-opacity:.6}
+  </style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted-foreground)"/></marker></defs>
+<rect x="16" y="64" width="339.66" height="106" rx="7" class="node active"/>
+<text x="30" y="90" class="medium" text-anchor="start">Active coordinator</text>
+<text x="30" y="113" class="small muted" text-anchor="start">Expands the graph and assigns tasks</text>
+<text x="30" y="131" class="small muted" text-anchor="start">Imports results and handles requests</text>
+<rect x="415.66" y="64" width="308.34" height="106" rx="7" class="node"/>
+<text x="429.66" y="90" class="medium" text-anchor="start">PostgreSQL</text>
+<text x="429.66" y="113" class="small muted" text-anchor="start">Stores the graph and files</text>
+<text x="429.66" y="131" class="small muted" text-anchor="start">Tracks worker and coordinator leases</text>
+<line x1="360.66" y1="116" x2="410.66" y2="116" class="edge" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="185.83" y1="176" x2="185.83" y2="224" class="edge"/>
+<line x1="128" y1="224" x2="608" y2="224" class="edge"/>
+<line x1="128" y1="224" x2="128" y2="267" class="edge" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="368" y1="224" x2="368" y2="267" class="edge" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="608" y1="224" x2="608" y2="267" class="edge" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="722" y="207" class="small muted" text-anchor="end">HTTPS with mutual TLS</text>
+<rect x="16" y="273" width="224" height="108" rx="7" class="node"/>
+<text x="30" y="299" class="medium" text-anchor="start">Linux ARM64</text>
+<text x="30" y="322" class="small muted" text-anchor="start">Tools and model client</text>
+<text x="30" y="340" class="small muted" text-anchor="start">Local cache and outbox</text>
+<rect x="256" y="273" width="224" height="108" rx="7" class="node"/>
+<text x="270" y="299" class="medium" text-anchor="start">macOS</text>
+<text x="270" y="322" class="small muted" text-anchor="start">Tools and model client</text>
+<text x="270" y="340" class="small muted" text-anchor="start">Local cache and outbox</text>
+<rect x="496" y="273" width="224" height="108" rx="7" class="node"/>
+<text x="510" y="299" class="medium" text-anchor="start">Linux x86-64</text>
+<text x="510" y="322" class="small muted" text-anchor="start">Tools and model client</text>
+<text x="510" y="340" class="small muted" text-anchor="start">Local cache and outbox</text>
+</svg>
+</div>
+<script>
+(()=>{const root=document.getElementById('pg-release-network');const draw=function draw(kind, width) {
+  const w=Math.floor(width), narrow=w<620, parts=[];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const text=(x,y,s,c='',a='start')=>parts.push(`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${esc(s)}</text>`);
+  const line=(x1,y1,x2,y2,c='edge',ar=false,both=false)=>parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${ar?' marker-end="url(#arrow)"':''}${both?' marker-start="url(#arrow)"':''}/>`);
+  const route=(d,c='edge',ar=true)=>parts.push(`<path d="${d}" class="${c}"${ar?' marker-end="url(#arrow)"':''}/>`);
+  const rect=(x,y,bw,bh,c='node',rx=7)=>parts.push(`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="${rx}" class="${c}"/>`);
+  const box=(x,y,bw,title,sub=[],c='node',bh=76)=>{
+    rect(x,y,bw,bh,c);text(x+14,y+26,title,'medium');
+    sub.forEach((s,i)=>text(x+14,y+49+i*18,s,'small muted'));
+  };
+  let h=0;
+  const titles={graph:'Research generates the next questions',network:'One research graph across worker hosts',handoff:'Exact results become the next session’s inputs',deadline:'Consolidation uses the existing worker pool'};
+  const descriptions={
+    graph:'Schematic research DAG. A root creates a proof attempt and a counterexample search. A critic examines the attempt. A repair depends on both. A join combines that repair with the search, then a formalization can follow. All arrows point to new work.',
+    network:'Schematic distributed deployment. One active coordinator manages graph expansion and leases. PostgreSQL retains graph state, objects, and coordinator terms. Independently enrolled workers with example Linux or macOS profiles exchange tasks and results using HTTPS and mutual TLS.',
+    handoff:'Branch A and Branch B retain separate packets, artifacts, and optional checkpoints. Exact prerequisite result bindings supply both branches as read-only inputs to a successor. Its writable work directory restores at most one eligible checkpoint. Conflicting files require explicit reconciliation.',
+    deadline:'Schematic final hour of a default 24-hour campaign, not a measured execution trace. Four workers hand off during minutes zero through ten, then accumulate evidence in parallel through minute forty. One worker synthesizes through minute fifty-eight, and the runner exports during the last two minutes. All phases stay inside the deadline.'
+  };
+  if(kind==='graph') {
+    text(8,20,'Research generates the next questions','medium');
+    if(!narrow){
+      const cw=(w-16)/4,bw=cw-20,x=[8,8+cw,8+2*cw,8+3*cw];
+      route(`M ${x[0]+bw} 184 H ${x[1]-12} V 102 H ${x[1]-4}`);
+      route(`M ${x[0]+bw} 184 H ${x[1]-12} V 290 H ${x[1]-4}`);
+      line(x[1]+bw,102,x[2]-5,102,'edge',true);
+      route(`M ${x[2]+bw/2} 140 V 162 H ${x[3]+bw/2} V 178`);
+      route(`M ${x[1]+bw/2} 64 V 44 H ${x[3]+bw/2} V 178`);
+      route(`M ${x[3]+bw/2} 260 V 303 H ${x[2]+bw/2} V 348`);
+      route(`M ${x[1]+bw} 290 H ${x[2]-14} V 390 H ${x[2]-5}`);
+      line(x[2]+bw,390,x[3]-5,390,'edge',true);
+      box(x[0],146,bw,'Root',['Problem brief']);
+      box(x[1],64,bw,'Deepen',['Try a reduction']);
+      box(x[1],252,bw,'Counterexample',['Search for a flaw']);
+      box(x[2],64,bw,'Critic / verify',['Check the argument'],'node critique');
+      box(x[3],184,bw,'Repair',['Revise the claim'],'node critique');
+      box(x[2],352,bw,'Join',['Combine findings'],'node active');
+      box(x[3],352,bw,'Formalize',['Check in Lean']);
+      h=446;
+    }else{
+      const bw=(w-40)/2,l=8,r=w-8-bw,c=(w-bw)/2;
+      route(`M ${w/2} 126 V 143 H ${l+bw/2} V 158`);
+      route(`M ${w/2} 126 V 143 H ${r+bw/2} V 158`);
+      line(l+bw/2,240,l+bw/2,280,'edge',true);
+      route(`M ${l+bw/2} 362 V 382 H ${w/2} V 402`);
+      route(`M ${l} 202 H 2 V 447 H ${c-4}`);
+      route(`M ${r+bw/2} 240 V 532 H ${w/2} V 552`);
+      line(w/2,484,w/2,552,'edge',true);
+      line(w/2,634,w/2,674,'edge',true);
+      box(c,50,bw,'Root',['Problem brief']);
+      box(l,164,bw,'Deepen',['Try a reduction']);
+      box(r,164,bw,'Counterexample',['Search for a flaw']);
+      box(l,286,bw,'Critic / verify',['Check the claim'],'node critique');
+      box(c,408,bw,'Repair',['Revise the claim'],'node critique');
+      box(c,558,bw,'Join',['Combine results'],'node active');
+      box(c,680,bw,'Formalize',['Check in Lean']);
+      h=774;
+    }
+  }
+  if(kind==='network') {
+
+    if(!narrow){
+      const cw=(w-64)/3,coordw=(w-70)*.51,sx=coordw+76,sw=w-sx-12;
+      box(16,64,coordw,'Active coordinator',['Expands the graph and assigns tasks','Imports results and handles requests'],'node active',106);
+      box(sx,64,sw,'PostgreSQL',['Stores the graph and files','Tracks worker and coordinator leases'],'node',106);
+      line(16+coordw+5,116,sx-5,116,'edge',true,true);
+      const cx=16+coordw/2,centers=[16+cw/2,32+1.5*cw,48+2.5*cw];
+      line(cx,176,cx,224);
+      line(centers[0],224,centers[2],224);
+      centers.forEach(cx=>line(cx,224,cx,267,'edge',true,true));
+      text(w-14,207,'HTTPS with mutual TLS','small muted','end');
+      [['Linux ARM64','Tools and model client'],['macOS','Tools and model client'],['Linux x86-64','Tools and model client']].forEach(([t,s],i)=>box(16+i*(cw+16),273,cw,t,[s,'Local cache and outbox'],'node',108));
+
+      h=397;
+    }else{
+      const bw=w-42;
+      box(8,50,bw,'Active coordinator',['Expands the graph and assigns tasks','Imports results and handles requests'],'node active',106);
+      line(8+bw/2,161,8+bw/2,196,'edge',true,true);
+      box(8,202,bw,'PostgreSQL',['Stores the graph and files','Tracks worker and coordinator leases'],'node',106);
+      const bus=w-12;
+      route(`M ${8+bw} 104 H ${bus} V 645`,'edge',false);
+      text(8,341,'HTTPS with mutual TLS','small muted');
+      ['Linux ARM64 worker','macOS worker','Linux x86-64 worker'].forEach((t,i)=>{
+        const y=362+i*112;
+        line(bus,y+46,8+bw+5,y+46,'edge',true,true);
+        box(8,y,bw,t,['Tools and model client','Local cache and outbox'],'node',94);
+      });
+      h=696;
+    }
+  }
+  if(kind==='handoff') {
+    if(narrow){text(8,20,'Exact results become','medium');text(8,39,'the next session’s inputs','medium');}
+    else text(8,20,'Exact results become the next session’s inputs','medium');
+    const gap=24,bw=(w-32-gap)/2,x1=16,x2=16+bw+gap,top=narrow?65:48;
+    box(x1,top,bw,'Branch A',['Packet + artifacts','Optional checkpoint'],'node',96);
+    box(x2,top,bw,'Branch B',['Packet + artifacts','Optional checkpoint'],'node',96);
+    const mid=top+151;
+    route(`M ${x1+bw/2} ${top+96} V ${mid-24} H ${w/2} V ${mid-5}`);
+    route(`M ${x2+bw/2} ${top+96} V ${mid-24} H ${w/2} V ${mid-5}`);
+    rect(16,mid,w-32,58,'node active');
+    text(w/2,mid+25,'Bind exact prerequisite results','medium','middle');
+    text(w/2,mid+45,'Node identities + content hashes','small muted','middle');
+    const by=mid+116;
+    route(`M ${w/2} ${mid+58} V ${by-26} H ${x1+bw/2} V ${by-5}`);
+    route(`M ${w/2} ${mid+58} V ${by-26} H ${x2+bw/2} V ${by-5}`);
+    box(x1,by,bw,'Read-only inputs',narrow?['Both packets','Both artifact sets']:['Both prerequisite packets','Both declared artifact sets'],'node',100);
+    box(x2,by,bw,'Writable work',narrow?['At most one','eligible checkpoint']:['At most one eligible checkpoint','Explicit file reconciliation'],'node critique',100);
+    h=by+124;
+  }
+  if(kind==='deadline') {
+    if(narrow){text(8,20,'Consolidation uses','medium');text(8,39,'the existing worker pool','medium');}
+    else text(8,20,'Consolidation uses the existing worker pool','medium');
+    const start=78,end=w-16,range=end-start,x=t=>start+t/60*range,axisY=narrow?89:66,rowY=axisY+27,rh=22,step=42;
+    text(8,axisY-20,'Final hour of a 24-hour campaign','small muted');
+    [0,10,40,60].forEach(t=>{
+      line(x(t),axisY,x(t),rowY+4*step+rh,'rule');
+      text(x(t),axisY-4,t,'small muted',t===0?'start':t===60?'end':'middle');
+    });
+    const bar=(s,e,y,c)=>rect(x(s),y,x(e)-x(s),rh,c,0);
+    for(let i=0;i<4;i++){
+      const y=rowY+i*step;text(8,y+16,'Worker '+(i+1),'small');
+      bar(0,10,y,'handoff');bar(10,40,y,'accumulate');
+      if(i===0)bar(40,58,y,'synthesize');
+    }
+    text(8,rowY+4*step+16,'Runner','small');bar(58,60,rowY+4*step,'export');
+    const ly=rowY+4*step+60;
+    text((start+end)/2,ly,'Minutes after research admission closes','small muted','middle');
+    const legends=[['handoff','0–10: handoff'],['accumulate','10–40: parallel accumulation'],['synthesize','40–58: final synthesis'],['export','58–60: export']];
+    legends.forEach(([c,label],i)=>{
+      const col=narrow?0:i%2,row=narrow?i:Math.floor(i/2),lx=8+col*w/2,yy=ly+31+row*26;
+      rect(lx,yy-10,14,10,c,0);text(lx+23,yy,label,'small');
+    });
+    h=ly+31+(narrow?4:2)*26+4;
+  }
+  const css=`
+  .pg-release{font-family:Arial,Helvetica,sans-serif;font-size:var(--font-size-base);font-weight:400;color:var(--foreground)}
+  .pg-release text{fill:var(--foreground)}
+  .pg-release .small{font-size:calc(var(--font-size-base)*.857142857)}
+  .pg-release .medium{font-weight:500}
+  .pg-release .muted{fill:var(--muted-foreground)}
+  .pg-release .edge{fill:none;stroke:var(--muted-foreground);stroke-width:1.35;stroke-opacity:.72}
+  .pg-release .rule{stroke:var(--border);stroke-width:1}
+  .pg-release .node{fill:var(--background);stroke:var(--border);stroke-width:1}
+  .pg-release .active{fill:color-mix(in srgb,var(--viz-series-1) 9%,var(--background))}
+  .pg-release .critique{fill:color-mix(in srgb,var(--viz-series-2) 9%,var(--background))}
+  .pg-release .handoff{fill:var(--muted)}
+  .pg-release .accumulate{fill:var(--viz-series-1);fill-opacity:.75}
+  .pg-release .synthesize{fill:var(--viz-series-2);fill-opacity:.75}
+  .pg-release .export{fill:var(--foreground);fill-opacity:.6}
+  `;
+  const top=kind==="network"?(narrow?34:48):0;h-=top;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 ${top} ${w} ${h}" role="img" aria-labelledby="title desc" class="pg-release"><title id="title">${esc(titles[kind])}</title><desc id="desc">${esc(descriptions[kind])}</desc><style>${css}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted-foreground)"/></marker></defs>${parts.join('\n')}</svg>`;
+};let previous=0;function render(){const width=Math.floor(root.getBoundingClientRect().width);if(width<1||width===previous)return;previous=width;root.innerHTML=draw('network',width);}new ResizeObserver(render).observe(root);render();})();
+</script>
+
+<script>const report=()=>parent.postMessage({type:"proofgraph-figure-height",height:Math.ceil(document.body.getBoundingClientRect().height)},"*");new ResizeObserver(report).observe(document.body);window.addEventListener("load",report);report();</script></body></html>

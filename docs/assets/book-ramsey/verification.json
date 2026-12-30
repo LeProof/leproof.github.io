@@ -1,0 +1,57 @@
+{
+  "scope": "Fresh rerun of retained independent strict checker on the exact downloaded witness bytes; this certifies the finite lower-bound constructions, not historical novelty.",
+  "results": [
+    {
+      "n": 59,
+      "vertices": 234,
+      "checked_pairs": 27261,
+      "red_max": 57,
+      "blue_max": 58,
+      "red_histogram": {
+        "52": 117,
+        "55": 819,
+        "56": 1170,
+        "57": 11466
+      },
+      "blue_histogram": {
+        "53": 117,
+        "56": 819,
+        "57": 1170,
+        "58": 11583
+      },
+      "degree_histogram": {
+        "116": 234
+      },
+      "violating_pairs": 0
+    },
+    {
+      "n": 60,
+      "vertices": 238,
+      "checked_pairs": 28203,
+      "red_max": 58,
+      "blue_max": 59,
+      "red_histogram": {
+        "55": 119,
+        "56": 595,
+        "57": 1785,
+        "58": 11543
+      },
+      "blue_histogram": {
+        "56": 119,
+        "57": 595,
+        "58": 1785,
+        "59": 11662
+      },
+      "degree_histogram": {
+        "117": 119,
+        "119": 119
+      },
+      "violating_pairs": 0
+    }
+  ],
+  "sha256": {
+    "witness59.json": "b3facaab37bec2c73722fe558e900788d9c18254d871b24eca4ed8f1b24afa05",
+    "witness60.json": "641ae3bfa562464f899672a199d42941f4e1400ac16ad92e3aed28733bf72ceb",
+    "check-witness.py": "43f8f8b7f93dcd7207b296b3b03403357a76bf63ba27bd2f1dadcb6d68838bc5"
+  }
+}

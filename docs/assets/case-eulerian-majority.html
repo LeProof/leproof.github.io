@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong majority edge-colorings of an eight-cycle</title>
+<style>
+* {box-sizing:border-box}
+:root {font:16px/1.45 Arial,Helvetica,sans-serif;color:#182832;background:white;--rule:#d7e2e8;--muted:#4e6570}
+body,h1,h2,p {margin:0}
+main {max-width:850px;margin:auto;padding:clamp(14px,3vw,30px)}
+nav {display:flex;gap:8px;flex-wrap:wrap}
+button {font:inherit;color:inherit;background:#fff;border:1px solid #abc1cb;min-height:44px;
+  border-radius:5px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+nav button:hover {background:#eef6f7}
+button:focus-visible {outline:3px solid #172e39;outline-offset:4px}
+nav button[aria-pressed=true] {background:#15586a;border-color:#15586a;color:white}
+.work {display:grid;grid-template-columns:minmax(280px,1.1fr) 1fr;align-items:center;
+  gap:clamp(22px,5vw,52px);margin-top:22px;padding:18px 0;border-block:1px solid var(--rule)}
+#cycle {position:relative;aspect-ratio:1;width:100%;max-width:388px;margin:auto}
+svg {display:block;width:100%;height:100%}
+.edge {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  padding:0;min-width:44px;min-height:44px;width:13%;aspect-ratio:1;border:none;
+  border-radius:50%;font-weight:bold;font-size:20px;background:var(--color);color:white}
+.edge:hover {box-shadow:0 0 0 4px #d7e2e8}
+.edge.bad {box-shadow:0 0 0 3px white,0 0 0 6px #a12532}
+.edge.bad::after {content:'×';position:absolute;right:-10px;top:-10px;background:#a12532;
+  color:white;line-height:22px;width:22px;font-size:18px;border-radius:50%}
+.score {position:absolute;inset:28%;display:grid;place-content:center;text-align:center;
+  color:var(--muted);font-size:14px;pointer-events:none}
+#passing {font-size:clamp(30px,5vw,42px);line-height:1.25;letter-spacing:-.04em;color:#182832}
+h2 {font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
+#checks p {color:var(--muted);font-size:15px}
+#checks h2:nth-of-type(2) {border-top:1px solid var(--rule);padding-top:16px;margin-top:18px}
+.row {display:grid;align-items:center;grid-template-columns:60px 1fr 18px;gap:10px;
+  font-size:15px;margin:10px 0;font-variant-numeric:tabular-nums}
+.row strong {text-align:right;font-size:18px}
+.bar {display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.bar i {height:15px;border-radius:2px;background:#e9eff2}
+.bar i.on {background:var(--color)}
+@media(max-width:630px){
+  .work {grid-template-columns:1fr;gap:16px;padding-top:12px;margin-top:14px}
+  #cycle {max-width:310px}
+  nav button {font-size:14px;padding:8px;flex:1}
+}
+</style>
+</head>
+<body>
+<main aria-label="Strong majority edge-colorings of an eight-cycle">
+<header>
+
+<nav aria-label="Load an example">
+<button aria-pressed="true" data-word="01200120">First coloring</button>
+<button aria-pressed="false" data-word="00112012">Second coloring</button>
+</nav>
+</header>
+<div class="work">
+<div id="cycle" role="group" aria-label="Eight edges, clockwise from the top">
+<svg viewBox="0 0 360 360" aria-hidden="true"></svg>
+<div class="score" aria-hidden="true"><strong id="passing"></strong>edges pass</div>
+</div>
+<section id="checks" aria-live="polite" aria-atomic="true">
+<h2>Strong majority condition</h2>
+<p id="test"></p>
+<h2>Color class sizes</h2>
+<div id="counts"></div>
+<p id="balance"></p>
+</section>
+</div>
+
+</main>
+<script>
+const palette = ['#126e82', '#b45028', '#7253a2']
+const positions = ['top','upper right','right','lower right','bottom','lower left','left','upper left']
+const cycle = document.getElementById('cycle')
+const svg = cycle.querySelector('svg')
+const presets = [...document.querySelectorAll('[data-word]')]
+const edges = []
+const rows = []
+let colors = []
+function point(i, radius) {
+  const angle = i * Math.PI / 4
+  return [180 + radius * Math.sin(angle), 180 - radius * Math.cos(angle)]
+}
+function shape(tag, attrs) {
+  const el = document.createElementNS(svg.namespaceURI, tag)
+  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value)
+  svg.append(el)
+  return el
+}
+for (let i = 0; i < 8; ++i) {
+  const [x1,y1] = point(i - .5, 155)
+  const [x2,y2] = point(i + .5, 155)
+  const line = shape('line', {x1,y1,x2,y2,'stroke-width':13})
+  const [x,y] = point(i, 155 * Math.cos(Math.PI/8))
+  const button = document.createElement('button')
+  button.className = 'edge'
+  button.style.left = x / 3.6 + '%'
+  button.style.top = y / 3.6 + '%'
+  button.onclick = () => {
+    colors[i] = (colors[i] + 1) % 3
+    render()
+  }
+  cycle.append(button)
+  edges.push({button,line})
+}
+for (let i = 0; i < 8; ++i) {
+  const [cx,cy] = point(i - .5, 155)
+  shape('circle',{cx,cy,r:7,fill:'#172e39',stroke:'white','stroke-width':2})
+}
+palette.forEach((color,i) => {
+  const row = document.createElement('div')
+  row.className = 'row'
+  row.style.setProperty('--color',color)
+  row.innerHTML = '<span>Color ' + i + '</span><span class="bar" aria-hidden="true">' +
+    '<i></i>'.repeat(8) + '</span><strong></strong>'
+  document.getElementById('counts').append(row)
+  rows.push(row)
+})
+function render() {
+  const counts = [0,0,0]
+  const failures = []
+  colors.forEach((color,i) => {
+    counts[color]++
+    const {button,line} = edges[i]
+    const left = colors[(i+7)%8], right = colors[(i+1)%8]
+    const fails = left === right
+    if (fails) failures.push(i)
+    line.setAttribute('stroke',palette[color])
+    button.style.setProperty('--color',palette[color])
+    button.classList.toggle('bad',fails)
+    button.textContent = color
+    button.setAttribute('aria-label',positions[i] + ' edge, color ' + color +
+      ', neighbors ' + left + ' and ' + right + (fails ? ', fails' : ', passes') +
+      '. Change to ' + (color+1)%3)
+  })
+  const n = failures.length
+  document.getElementById('passing').textContent = (8-n) + ' / 8'
+  let result = 'Every edge has two neighbors of different colors.'
+  if (n) {
+    const i = failures[0]
+    result = (n === 1 ? 'One edge fails.' : n + ' edges fail.') +
+      ' Both neighbors of the ' + positions[i] + ' edge have color ' + colors[(i+1)%8] + '.'
+  }
+  document.getElementById('test').textContent = result
+  rows.forEach((row,i) => {
+    row.querySelector('strong').textContent = counts[i]
+    row.querySelectorAll('i').forEach((cell,j) => cell.classList.toggle('on',j < counts[i]))
+  })
+  const gap = Math.max(...counts) - Math.min(...counts)
+  document.getElementById('balance').textContent = gap <= 1
+    ? 'The class sizes differ by at most one.'
+    : 'The largest class has ' + gap + ' more edges than the smallest.'
+  presets.forEach(button => button.setAttribute('aria-pressed',button.dataset.word === colors.join('')))
+}
+presets.forEach(button => button.onclick = () => {
+  colors = Array.from(button.dataset.word, Number)
+  render()
+})
+presets[0].click()
+if (parent !== window) {
+  const reportHeight = () => parent.postMessage({type:'proofgraph-figure-height',height:document.body.offsetHeight},'*')
+  new ResizeObserver(reportHeight).observe(document.body)
+  window.addEventListener('load',reportHeight)
+  window.addEventListener('resize',reportHeight)
+}
+</script>
+</body>
+</html>
