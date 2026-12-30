@@ -1,0 +1,16 @@
+title: LeProof
+url: https://leproof.github.io
+permalink: /blog/:title/
+timezone: UTC
+plugins:
+  - jekyll-redirect-from
+# Keep the downloadable research notes in their original Markdown format.
+optional_front_matter:
+  enabled: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: LeProof

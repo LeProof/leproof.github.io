@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<main>
+  <article>
+    <header class="byline">
+      {% assign title = page.title | split: ": " %}
+      <h1>{% if title.size > 1 %}<span>{{ title.first | escape }}:</span> {{ title | shift | join: ": " | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
+      <p>{{ page.author | escape }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+    </header>
+    {{ content }}
+  </article>
+  <footer class="back"><a href="/">← All posts</a></footer>
+</main>

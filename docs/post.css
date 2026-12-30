@@ -1,0 +1,15 @@
+html{scroll-padding-top:18px}body{margin:0;color:#182730;background:#fff;font:clamp(18px,1.7vw,20px)/1.62 Georgia,serif}main{max-width:760px;width:calc(100% - 38px);margin:0 auto;padding:clamp(24px,4vw,52px) 0 4rem}
+h1,h2,h3,h4,.full,.caption,#sources~ol,.footnotes{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.028em;color:#102530;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px);line-height:1.1;margin:0 0 18px;letter-spacing:-.04em}
+h1 span{color:#126c78}h2{margin:2.1em 0 .82em;font-size:1.7em;border-top:1px solid #ccdce1;padding-top:1em}
+h3{margin:1.6em 0 .7em;font-size:1.33em}h2+h3{margin-top:1em}h4{font-size:1.09em;margin:1.3em 0 .6em}p{margin:.9em 0}
+a{color:#076679;text-decoration-thickness:1px;text-underline-offset:.17em}a:hover{color:#914c11}a:focus-visible{outline:2px solid #bb7114;outline-offset:3px}
+article img{width:100%;display:block;height:auto;margin:1.3em 0 .45em}figure{width:min(940px,calc(100vw - 38px));margin:1.6em 0 .65em;position:relative;left:50%;transform:translateX(-50%);border:1px solid #d7e3e9;border-radius:10px;overflow:hidden}
+iframe{display:block;width:100%;border:0;background:white}.full{text-align:center;padding:11px 5px;font-size:14px;border-top:1px solid #e2ecee}.full strong{font-weight:600;letter-spacing:.025em}
+.caption,.footnotes,#sources~ol{font-size:15px;line-height:1.55;color:#3e5963}.caption{margin:.6em 0 1.7em}ol,ul{padding-left:1.32em}li{margin:.35em 0}
+code{font: .85em/1.55 ui-monospace,monospace;color:#173b47;background:#eff4f6;padding:.06em .18em;border-radius:.21em;overflow-wrap:anywhere}pre{padding:1.3em;font-size:16px;background:#122b35;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0;color:#e1f1f2;overflow-wrap:normal;font-size:14px}sup{font-size:.66em;line-height:0}
+hr{border:0;border-top:1px solid #dae4e7;margin-top:1.5em} .footnotes p{margin:0}
+@media(max-width:600px){main{width:calc(100% - 32px)}figure{width:calc(100vw - 16px)}h2{font-size:1.46em}h3{font-size:1.23em}}
+@media print{iframe,.full{display:none}body{font-size:11pt}main,figure{width:100%;max-width:none}figure{transform:none;left:0;border:none}pre{white-space:pre-wrap}pre code{color:#000}}
