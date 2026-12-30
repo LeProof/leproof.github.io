@@ -1,14 +1,36 @@
 ---
 layout: default
 ---
-<main>
-  <article>
-    <header class="byline">
-      {% assign title = page.title | split: ": " %}
-      <h1>{% if title.size > 1 %}<span>{{ title.first | escape }}:</span> {{ title | shift | join: ": " | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
-      <p>{{ page.author | escape }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
-    </header>
-    {{ content }}
-  </article>
-  <footer class="back"><a href="/">← All posts</a></footer>
-</main>
+<div class="reader">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <nav class="contents" aria-label="On this page" hidden>
+    <a class="skip-contents" href="#post-start">Skip to article</a>
+    <button aria-expanded="false" aria-controls="section-list" type="button">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10"/>
+      </svg>
+      Contents
+      <span class="current-section"></span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="m3 6 5 5 5-5"/>
+      </svg>
+    </button>
+    <div id="section-list">
+      <div class="contents-title">On this page</div>
+      <ol></ol>
+    </div>
+  </nav>
+  <main>
+    <article>
+      <header class="byline" id="post-start" data-toc="Introduction">
+        {% assign title = page.title | split: ": " %}
+        <h1>{% if title.size > 1 %}<span>{{ title.first | escape }}:</span> {{ title | shift | join: ": " | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
+        <p>{{ page.author | escape }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+      </header>
+      {{ content }}
+    </article>
+    <footer class="back"><a href="/">← All posts</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div class="copy-status" role="status"></div>
+</div>
+<script type="module" src="/post.js"></script>

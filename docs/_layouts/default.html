@@ -20,7 +20,7 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body{% if page.layout == "post" %} id="top"{% endif %}>
   <header class="masthead">
     <a class="wordmark" href="/"><img src="/mark.svg" alt="" width="27" height="27">LeProof</a>
     <nav aria-label="Main">

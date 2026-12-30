@@ -20,6 +20,8 @@ GitHub Pages builds the site from `docs/` on `main`. The filename sets the publi
 
 An HTML post can use the same header and an `.html` extension. Put its figures and downloads in `docs/assets/post-slug/` and link to them with paths starting at `/assets/post-slug/`.
 
+The contents menu follows second- and third-level headings. Markdown headings get IDs automatically. For HTML posts give each heading a stable `id`, and use `data-toc` for a shorter menu label if needed. Keep existing IDs when editing so readers’ bookmarks continue to work.
+
 ## Edit ProofGraph
 
 The [published article](docs/_posts/2026-12-30-proofgraph.html) embeds interactive figures. The [Markdown copy](article.md) links to them for reading on GitHub. Keep these two copies in sync when changing the text. ProofGraph's original files remain directly under `docs/assets/` to preserve existing links.
