@@ -20,9 +20,9 @@ In an earlier campaign on Wegner's conjecture, we asked whether we could color t
 
 Another researcher went back to the same example and changed the color of a vertex *outside* the region. This freed up a color inside the region and allowed the researcher to complete the coloring. The next investigation was to determine when we could make this sort of change.
 
-[Explore the square-coloring campaign](docs/assets/research-explorer.html)
+[Open the campaign explorer](docs/assets/research-explorer.html)
 
-*Select “Extension fails” and follow the solid lines to see how the researchers repaired the example and tested the proposed generalization. Dotted lines connect investigations of the same problem.*
+*The square of the graph in “Extension fails” can actually be colored with nine colors. We got stuck with eleven because of the colors we’d already chosen outside the region.*
 
 ### Investigations
 
@@ -46,9 +46,9 @@ In the demo below, we start with two workers. One researcher attempts a proof wh
 
 <!-- Add a critic and a repair, then advance a few rounds and inspect the nodes. Akin to a dataflow graph, it is clear that the repair requires the draft, the critic’s objection, and the search result. -->
 
-[**BUILD AN EXPLORATION GRAPH**](docs/assets/framework-builder.html)
+[Open the campaign builder](docs/assets/framework-builder.html)
 
-*In this demo, you choose the tasks and we have scripted the findings. When the search finishes in round two, select “Try the reduction” and open “Campaign memory” to send the result to the researcher still working on the proof.*
+*We scripted the findings so you can try different schedules. In round two the search turns up a case where two boundary vertices coincide. While the proof is still in progress, you can send the example over using “Campaign memory” under “Try the reduction.”*
 
 ### Sharing results
 
@@ -78,7 +78,7 @@ If a worker loses its connection just after submitting a proof, it may have no w
 
 ![A coordinator and PostgreSQL server shared by Linux and macOS workers](docs/assets/02-distributed-architecture.svg)
 
-*[The three workers shown here](docs/assets/figure-2.html) can join a running campaign if their configurations were approved at the start.*
+*We could start [this campaign](docs/assets/figure-2.html) on the two Linux machines and have the Mac join halfway through. We’d just need to approve its configuration when we set up the campaign.*
 
 A [distributed campaign](https://github.com/LeProof/proofGraph/blob/main/docs/NETWORK_CAMPAIGNS.md) currently runs for 24 hours with up to eight active nodes, 100 nodes in total, and eight worker profiles. Locally, you can set your own deadline and remove the limits on node count and depth.
 
@@ -108,7 +108,7 @@ We gave eight researchers 24 hours to work on this problem. One researcher showe
 
 ![A strong six-coloring of the 28-vertex cubic graph](docs/assets/case-strong-six.svg)
 
-*[Open the construction](docs/assets/case-strong-six.html), turn on “Vertex numbers,” and select “Preserved core.” Look at the edge joining 12 and 27 as you increase the number of vertices from 28 to 36.*
+*In the “Preserved core” view of the [28-vertex graph](docs/assets/case-strong-six.html), the only gray edge joins vertices 12 and 27. That’s the edge we cut to make room for eight more vertices.*
 
 #### Extending the construction
 
@@ -137,7 +137,7 @@ To check the first coloring, pick a red edge `uv`. Each common red neighbor of `
 
 ![Upper triangle of the adjacency matrix for the 234-vertex coloring. Each square represents one edge.](docs/assets/case-book-ramsey.svg)
 
-*[Select an edge in either coloring](docs/assets/case-book-ramsey.html) to see its pages. The marks along the top and left of the matrix show which vertices complete the triangles.*
+*The red edge joining 75 and 167 is the spine of a [57-page book](docs/assets/case-book-ramsey.html). Vertex 1 gives us the first page. Each of the other 56 marks along the top of the matrix gives us another.*
 
 The figure and the [checker](docs/assets/book-ramsey/check-witness.py) use the same two artifacts from the campaign, the colorings on [234 vertices](docs/assets/book-ramsey/witness59.json) and [238 vertices](docs/assets/book-ramsey/witness60.json). We specified an ordering of the edges in the problem statement, so each researcher could save a coloring as a string of zeros and ones. Another researcher could then check it without having to run any of the code used to find it.
 
@@ -151,7 +151,7 @@ The researchers ended up proving a stronger statement than we asked for. We can 
 
 ![Two strong majority edge-colorings of an eight-cycle. The first uses the three colors 4, 2, and 2 times. The second uses them 3, 3, and 2 times.](docs/assets/case-eulerian-majority.svg)
 
-*[Click the top edge of the first cycle](docs/assets/case-eulerian-majority.html) to change its color from 0 to 1. The class sizes are now 3, 3, and 2. Click again to change it to 2. The classes are still as even as possible, but the two edges marked × now each have two neighbors of color 2.*
+*We can balance the [first coloring](docs/assets/case-eulerian-majority.html) by changing just the top edge. Color 1 works. Color 2 balances the classes just as well, but now each edge marked × has a 2 on either side.*
 
 #### Strengthening the conjecture
 

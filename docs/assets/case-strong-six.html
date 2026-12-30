@@ -28,7 +28,7 @@ function draw(){
  const conflict=new Set(selected<0?[]:graph.conflicts[selected]);
  if(mode==='core'){
   el('path',{d:'M 32 45 Q 380 5 728 45 L 728 265 Q 380 310 32 265 Z',fill:'#fbf5ef'},svg);
-  t(svg,380,291,'The same 41 protected edges in every member','group-label');
+  t(svg,380,291,'All 41 brown edges stay in place as the graph grows','group-label');
  }
  for(let i=0;i<graph.edges.length;i++){
   const color=mode==='colour'?palette[graph.ordinary_colors[i]]:mode==='lists'?listPalette[listType(i)]:(i<41?'#ac6834':'#b9c8cf');
@@ -43,7 +43,7 @@ function draw(){
   if(labels)t(svg,x,y-10,String(i),'node-label');
  });
  svg.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(selected<0?(e.key==='ArrowRight'?0:graph.edges.length-1):(selected+(e.key==='ArrowRight'?1:-1)+graph.edges.length)%graph.edges.length);drawing.querySelector('svg').focus()}});
- legend.innerHTML=mode==='colour'?palette.map((c,i)=>`<span class="swatch"><i class="dot" style="background:${c}"></i>Color ${i+1}</span>`).join(''):mode==='lists'?listSets.map((x,i)=>`<span class="swatch"><i class="dot" style="background:${listPalette[i]}"></i>List ${'ABC'[i]}: ${x.map(v=>v+1).join(' ')}</span>`).join(''):'<span class="swatch"><i class="dot" style="background:#ac6834"></i>Protected obstruction</span><span class="swatch"><i class="dot" style="background:#b9c8cf"></i>Closure / extension</span>';
+ legend.innerHTML=mode==='colour'?palette.map((c,i)=>`<span class="swatch"><i class="dot" style="background:${c}"></i>Color ${i+1}</span>`).join(''):mode==='lists'?listSets.map((x,i)=>`<span class="swatch"><i class="dot" style="background:${listPalette[i]}"></i>List ${'ABC'[i]}: ${x.map(v=>v+1).join(' ')}</span>`).join(''):'<span class="swatch"><i class="dot" style="background:#ac6834"></i>Edges we keep</span><span class="swatch"><i class="dot" style="background:#b9c8cf"></i>Edges that change</span>';
 
  let extra='';
  if(selected>=0){const color=graph.ordinary_colors[selected]+1,list=graph.lists[selected].map(x=>x+1),allowed=list.includes(color);extra=`<strong>Edge ${selected+1} (${graph.edges[selected].join('–')})</strong> conflicts with ${conflict.size} edges. Its color is <strong>${color}</strong> and its list is <span class="list-names">${list.map(x=>`<span>${x}</span>`).join('')}</span>.${mode==='lists'&&!allowed?' This color falls outside the list.':''}${mode==='core'?selected<41?' This edge belongs to the core.':' This edge lies outside the core.':''}`}
